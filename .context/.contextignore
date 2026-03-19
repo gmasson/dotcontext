@@ -1,0 +1,71 @@
+# Files and directories the AI should not read or index.
+# Syntax follows .gitignore patterns.
+
+# Dependencies
+node_modules/
+vendor/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets and environment
+.env
+.env.*
+*.pem
+*.key
+*.cert
+
+# Build and compiled
+dist/
+build/
+.next/
+out/
+*.min.js
+*.min.css
+
+# Lock files (large and no context value)
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+composer.lock
+poetry.lock
+Gemfile.lock
+Cargo.lock
+
+# Binaries and media
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.ico
+*.svg
+*.woff
+*.woff2
+*.ttf
+*.eot
+*.mp4
+*.mp3
+*.pdf
+*.zip
+
+# IDE and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Tests and coverage
+coverage/
+.nyc_output/
+htmlcov/
+.pytest_cache/
+.coverage
+
+# Logs, temp, and local database
+*.log
+tmp/
+temp/
+*.sqlite
+*.db

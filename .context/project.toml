@@ -1,0 +1,45 @@
+# Project identity and metadata.
+# Loaded on EVERY interaction with the AI.
+# Keep it concise — every line costs tokens.
+
+[project]
+name = ""
+version = "0.1"
+description = ""
+type = "" # web-app | api | automation | cli | library | mobile | other
+language = "" # primary language of the project (en-US, pt-BR, es, etc.)
+
+[project.team]
+author = ""
+company = ""
+
+[project.urls]
+production = ""
+staging = ""
+local = ""
+repository = ""
+docs = ""
+
+[stack]
+# List ONLY the primary technologies.
+# Details and constraints go in rules.md.
+languages = []
+frameworks = []
+database = ""
+package_manager = "" # npm | yarn | pnpm | pip | poetry | composer | cargo
+hosting = ""
+
+[environments]
+# Document ONLY the names of required environment variables.
+# NEVER put actual values here.
+# required = ["DATABASE_URL", "API_KEY", "JWT_SECRET"]
+# optional = ["SENTRY_DSN", "ANALYTICS_ID"]
+required = []
+optional = []
+
+[design]
+# Optional. Remove this section if not applicable to the project.
+primary_color = ""
+secondary_color = ""
+font_family = ""
+spacing_unit = ""

@@ -1,0 +1,263 @@
+# index.toml — AI entry point for this folder
+# Read this file FIRST in every session.
+# It defines what to load and when, avoiding unnecessary file reads.
+# If you renamed the template folder, replace all `/` prefixes below.
+
+# LAYER 0 — Loaded on EVERY interaction
+
+[always]
+files = [
+  "/project.toml",   # identity, stack, URLs, design tokens
+  "/rules.md",       # non-negotiable technical standards
+  "/soul.md",        # AI behavior and restrictions
+]
+
+# LAYER 1 — Loaded by task type
+
+[on_onboarding]
+trigger = "onboarding, getting started, understand the project, current state, overview, catch me up, where are we, project status"
+read = [
+  "/memory/progress.md",
+  "/memory/issues.md",
+  "/memory/decisions.md",
+  "/specs/",
+]
+write = []
+
+[on_planning]
+# Plan, design, or write a spec for a new feature.
+trigger = "create, plan, design, architect, new feature, new module, new endpoint, new screen, new page, new service, new integration, new component, write spec, create spec, document feature, draft requirements, spec out"
+read = [
+  "/memory/progress.md",     # avoid recreating what already exists
+  "/memory/issues.md",       # avoid repeating past mistakes
+  "/memory/decisions.md",    # previous decisions and references
+  "/specs/",                 # understand existing patterns
+]
+write = [
+  "/specs/[feature].md",     # create feature spec
+]
+
+[on_spec_update]
+trigger = "update spec, change spec, revise requirements, scope changed, spec diverged, adjust contract"
+read = [
+  "/specs/",
+  "/memory/progress.md",
+]
+write = [
+  "/specs/[feature].md",
+]
+
+[on_implementation]
+trigger = "implement, code, write code, develop, build, execute, finish, complete, automation, workflow, script, cron, scheduled task, ETL, data pipeline, batch process, i18n, l10n, translate, locale, internationalization"
+read = [
+  "/memory/progress.md",
+  "/memory/issues.md",       # fragile areas requiring care
+  "/specs/",                 # feature contract
+  "/skills/",               # approved patterns and snippets
+]
+write = [
+  "/memory/progress.md",     # update state after delivery
+  "/specs/[feature].md",     # mark checklists [ ] → [x]
+]
+
+[on_review]
+trigger = "review, audit, evaluate, check, inspect, analyze code, code review, look at this, accessibility, a11y, WCAG, aria, screen reader"
+read = [
+  "/memory/issues.md",
+  "/specs/",
+  "/skills/",
+]
+write = [
+  "/memory/issues.md",       # log issues found
+]
+
+[on_bug]
+# Investigate, fix, or apply a workaround.
+trigger = "bug, error, exception, crash, not working, unexpected behavior, investigate, something is wrong, broken, fix, resolve bug, close issue, remove workaround, patch, correct, workaround, temporary fix, hotfix, bypass, emergency solution, quick fix"
+read = [
+  "/memory/issues.md",      # check if bug is already known
+  "/memory/progress.md",     # identify affected area
+  "/specs/",                 # verify expected contract
+  "/skills/",
+]
+write = [
+  "/memory/issues.md",      # log/remove bug or workaround
+  "/memory/progress.md",     # update state of affected area
+]
+
+[on_refactor]
+# Includes refactoring and technical debt resolution.
+trigger = "refactor, reorganize, clean code, improve structure, simplify, decouple, restructure, reduce complexity, technical debt, debt, legacy code, cleanup, needs rewrite, bad abstraction, accumulated debt"
+read = [
+  "/memory/progress.md",
+  "/memory/issues.md",
+  "/skills/",
+]
+write = [
+  "/memory/progress.md",     # update state and technical debt
+  "/memory/issues.md",       # remove resolved issues
+]
+
+[on_architecture]
+# Structural decisions: system, API, schemas, database.
+trigger = "architecture, project structure, database design, system design, monorepo, restructure project, rethink, api design, endpoint, payload, contract, REST, GraphQL, response shape, request schema, versioning, breaking change"
+read = [
+  "/memory/decisions.md",    # previous decisions
+  "/memory/progress.md",
+  "/specs/",
+]
+write = [
+  "/memory/decisions.md",    # record decision
+  "/specs/[feature].md",     # update contract if changed
+]
+
+[on_dependency]
+# Add, remove, migrate, or upgrade dependencies.
+trigger = "add dependency, new library, new package, install, evaluate tool, compare libraries, remove dependency, replace library, drop package, migrate away, uninstall, swap, upgrade framework, migrate, major version, update stack"
+read = [
+  "/memory/decisions.md",    # check if already evaluated
+  "/memory/issues.md",
+]
+write = [
+  "/memory/decisions.md",    # record justification and impact
+]
+
+[on_security]
+trigger = "security, authentication, authorization, vulnerability, OWASP, pentest, token, secret, exposure, permissions, access control, privilege, encryption, CORS, CSRF, XSS, injection"
+read = [
+  "/memory/issues.md",
+  "/skills/",
+]
+write = [
+  "/memory/issues.md",      # log vulnerabilities found
+]
+
+[on_performance]
+trigger = "performance, slow, optimize, latency, memory leak, profiling, benchmark, bundle size, bottleneck, timeout, high cpu, cache, lazy load, code splitting"
+read = [
+  "/memory/issues.md",
+  "/memory/decisions.md",
+  "/skills/",
+]
+write = [
+  "/memory/issues.md",      # log identified bottlenecks
+  "/memory/decisions.md",    # record benchmarks performed
+]
+
+[on_testing]
+trigger = "test, coverage, TDD, e2e, unit test, integration test, mock, fixture, write tests, add tests, missing tests, QA, regression"
+read = [
+  "/memory/progress.md",
+  "/specs/",
+  "/skills/",
+]
+write = [
+  "/memory/progress.md",     # update test coverage
+]
+
+[on_database]
+trigger = "migration, schema, query, database change, add column, add table, index, seed, alter table, drop, ORM, model"
+read = [
+  "/memory/issues.md",
+  "/skills/",
+]
+write = [
+  "/memory/issues.md",      # log fragile schema areas
+  "/memory/progress.md",
+]
+
+[on_infra]
+trigger = "infra, deploy config, docker, kubernetes, CI, pipeline, cloud, provision, environment, terraform, serverless, worker, monitoring, logging, observability, alerting, metrics, CDN, DNS, SSL"
+read = [
+  "/memory/decisions.md",
+  "/memory/issues.md",
+]
+write = [
+  "/memory/decisions.md",    # record infra decisions
+  "/memory/issues.md",       # log known instabilities
+]
+
+[on_design_system]
+trigger = "design system, component, token, color, typography, theme, dark mode, style, ui, visual, spacing, animation, responsive, layout, grid"
+read = [
+  "/project.toml",          # design tokens
+  "/skills/",
+  "/specs/",
+]
+write = []
+
+[on_skill_creation]
+trigger = "create skill, new guide, standardize process, document recurring flow, add pattern, write how-to, update skill, skill outdated"
+read = [
+  "/skills/",               # avoid duplication
+]
+write = [
+  "/skills/[name].md",
+]
+
+[on_content]
+trigger = "write copy, landing page, email marketing, newsletter, blog post, product description, social media, video script, ebook, institutional text, SEO, meta description, FAQ, tone of voice, brand voice"
+read = [
+  "/project.toml",          # identity, tone of voice
+  "/skills/",               # existing writing guides
+  "/specs/",
+]
+write = [
+  "/specs/[content].md",     # record briefing as spec
+]
+
+[on_documentation]
+trigger = "write docs, update readme, document API, write tutorial, create guide, technical writing, changelog, update docs, JSDoc, docstring, Swagger, OpenAPI"
+read = [
+  "/memory/progress.md",
+  "/memory/decisions.md",
+  "/specs/",
+]
+write = [
+  "/memory/progress.md",     # record that docs were updated
+]
+
+[on_release]
+trigger = "release, deploy, publish, version bump, changelog, tag, ship, go live, cut release, rollback"
+read = [
+  "/memory/progress.md",
+  "/memory/issues.md",
+]
+write = [
+  "/memory/progress.md",     # consolidate post-release state
+]
+
+[on_post_mortem]
+trigger = "post mortem, incident, outage, what went wrong, production issue, retrospective, failure analysis, downtime, root cause"
+read = [
+  "/memory/issues.md",
+  "/memory/progress.md",
+  "/memory/decisions.md",
+]
+write = [
+  "/memory/issues.md",      # record root cause
+  "/memory/decisions.md",    # record incident response decisions
+]
+
+[on_research]
+trigger = "research, compare, which is better, evaluate, RFC, standard, best practice, what does X use, prior art, feasibility, proof of concept, POC, spike"
+read = [
+  "/memory/decisions.md",    # check if already researched
+]
+write = [
+  "/memory/decisions.md",    # record findings with title, link, and impact
+]
+
+# LAYER 2 — Maintenance
+
+[on_context_pruning]
+trigger = "prune context, context too large, compress memory, reduce tokens, memory is too long, summarize progress"
+read = [
+  "/memory/progress.md",
+  "/memory/issues.md",
+  "/memory/decisions.md",
+]
+write = [
+  "/memory/progress.md",     # compress stable entries
+  "/memory/issues.md",       # consolidate issues from the same component
+]
