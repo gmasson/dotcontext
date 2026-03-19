@@ -2,9 +2,6 @@
 
 Context layer template for AI assistants.
 
-**Important:** this folder is intentionally named `.context/` in the repository.
-When copying to a real project, rename this folder manually to your IDE/assistant convention.
-
 **For humans:** this file explains governance, permissions, and structure.
 **For the AI:** read `index.toml` first — it dictates what to load in each situation.
 
@@ -82,11 +79,3 @@ Load: `index.toml` + `project.toml` + `rules.md` + `soul.md`
 8. **Specs are the source of truth** — implementation must respect spec contracts.
 9. **Prune context** when any memory file exceeds ~300 lines.
 10. **Name specs** with a domain prefix (e.g., `auth-login.md`, `payment-checkout.md`).
-
-## Rename Flow (Required)
-
-1. Copy this folder and `AGENT.md` to your project.
-2. Rename this folder to your IDE convention.
-3. Rename `AGENT.md` to your IDE instruction filename.
-4. Update `.context/` path prefixes in `index.toml` to your renamed folder.
-5. Keep the internal file structure unchanged.
